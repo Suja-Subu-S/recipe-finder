@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Finder</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <h1>Recipe Finder</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#recipes">Recipes</a></li>
+                <li><a href="#favourites">Favourites</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <h2>Find Your Favourite Recipes</h2>
+            <p>Discover delicious recipes for every mood.</p>
+        </section>
+
+        <section class="search-section">
+            <h2>Search Recipes</h2>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search for a recipe...">
+                <button id="search-button">Search</button>
+            </div>
+        </section>
+
+        <section class="categories" id="categories">
+            <h2>Explore Categories</h2>
+            <div id="category-list" class="category-list"></div>
+        </section>
+
+        <section class="recipes" id="recipes">
+            <h2>Popular Recipes</h2>
+            <div id="recipe-list" class="recipe-grid"></div>
+        </section>
+        <section id="recipe-details" class="recipe-details"></section>
+
+        <section class="favourites" id="favourites">
+            <h2>My Favourites</h2>
+            <div id="favourite-list" class="recipe-grid"></div>
+        </section>
+
+<section class="contact-section" id="contact">
+    <h2>Contact Us</h2>
+
+    <form id="contact-form">
+        <input type="text" id="contact-name" placeholder="Your Name" required>
+
+        <input type="email" id="contact-email" placeholder="Your Email" required>
+
+        <textarea id="contact-message" placeholder="Your Message" required></textarea>
+
+        <button type="submit" style="display:block; background:red; color:white; padding:15px;">
+    Send Message
+</button>
+    
+        <p id="form-message"></p>
+    </form>
+</section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Recipe Finder. All rights reserved.</p>
+    </footer>
+
+    <script src="js/api.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/app.js" defer></script>
+    
+</body>
+</html>

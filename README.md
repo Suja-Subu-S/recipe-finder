@@ -1,43 +1,48 @@
-# Recipe Finder
+ Recipe Finder
 
-A responsive Recipe Finder website that allows users to search recipes, explore food categories, view recipe details, and save their favourite recipes.
+A responsive Recipe Finder website that helps users discover recipes, view ingredients and cooking instructions, and save their favourite recipes.
 
-## Problem Statement
-
-Finding recipes based on food preferences can be time-consuming. Recipe Finder aims to make it easier for users to discover recipes, explore different food categories, and find the ingredients and instructions needed to prepare meals.
-
-## Features
+Features
 
 - Search recipes by name
-- Explore different food categories
-- Display recipes with images and details
-- View recipe ingredients and instructions
-- Add and remove favourite recipes
-- Save favourite recipes using localStorage
-- Responsive design for mobile, tablet, laptop, and desktop
+- Display recipe cards with images
+- View recipe details, ingredients and instructions
+- Add recipes to favourites
+- Remove recipes from favourites
+- Save favourites using localStorage
+- Contact form with validation
+- Loading and error messages
+- Responsive design for mobile, tablet and desktop
 
-## Tech Stack
+Technologies Used
 
 - HTML5
 - CSS3
-- JavaScript (ES6)
+- JavaScript
 - Fetch API
 - TheMealDB API
-- localStorage
+- LocalStorage
 - Git and GitHub
 
-## Wireframes
+API
 
-- Desktop Wireframe: `images/wireframe-desktop.png`
-- Mobile Wireframe: `images/wireframe-mobile.png`
+This project uses [TheMealDB API](https://www.themealdb.com/api.php) to fetch recipe information.
 
-## How to Run
+## Project Structure
+
+- `index.html` – Main webpage
+- `css/` – Stylesheets
+- `js/` – JavaScript files
+- `images/` – Project images and wireframes
+- `docs/` – Project requirements
+
+How to Run
 
 1. Clone or download this repository.
-2. Open the project folder in Visual Studio Code.
+2. Open the project folder in VS Code.
 3. Open `index.html` using Live Server.
-4. Explore the Recipe Finder website.
+4. Search and explore recipes.
 
-## Author
+Author
 
-Suja S | HackGenix Internship Program
+Suja
