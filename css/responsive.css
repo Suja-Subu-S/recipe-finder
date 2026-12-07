@@ -1,34 +1,84 @@
 
-.contact-section {
-    padding: 40px 8%;
+@media (min-width: 769px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: flex;
+        position: static;
+        width: auto;
+        padding: 0;
+        gap: 8px;
+        background-color: transparent;
+    }
+
+    .nav-links li {
+        margin: 0;
+    }
+
+    .menu-icon {
+        display: none;
+    }
 }
 
-.contact-section form {
-    max-width: 500px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    margin-top: 20px;
+@media (max-width: 768px) {
+    .header {
+        padding: 0 5%;
+    }
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .search-section,
+    .categories,
+    .recipes,
+    .favourites,
+    .contact-section {
+        padding: 30px 5%;
+    }
+
+    .recipe-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .recipe-card img {
+        height: 160px;
+    }
 }
 
-.contact-section input,
-.contact-section textarea {
-    padding: 12px;
-    border: 1px solid #cccccc;
-    border-radius: 6px;
-    font-size: 16px;
-}
+@media (max-width: 480px) {
+    .navbar h1 {
+        font-size: 22px;
+    }
 
-.contact-section textarea {
-    min-height: 120px;
-    resize: vertical;
-}
+    .hero h2 {
+        font-size: 24px;
+    }
 
-.contact-section button {
-    padding: 12px;
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
+    .hero p {
+        font-size: 14px;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    .search-container button {
+        width: 100%;
+    }
+
+    .recipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-card img {
+        height: 210px;
+    }
 }

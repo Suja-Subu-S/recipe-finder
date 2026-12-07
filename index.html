@@ -9,28 +9,41 @@
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-    <header>
+
+    <header class="header">
         <nav class="navbar">
             <h1>Recipe Finder</h1>
-            <ul>
+
+            <input type="checkbox" id="menu-toggle">
+
+            <label for="menu-toggle" class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#categories">Categories</a></li>
                 <li><a href="#recipes">Recipes</a></li>
                 <li><a href="#favourites">Favourites</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
         <section class="hero" id="home">
-            <h2>Find Your Favourite Recipes</h2>
-            <p>Discover delicious recipes for every mood.</p>
+            <h2>Discover Delicious Recipes</h2>
+            <p>Find your favourite food and explore something delicious.</p>
         </section>
 
         <section class="search-section">
-            <h2>Search Recipes</h2>
+            <h2>Find Your Recipe</h2>
+
             <div class="search-container">
-                <input type="text" id="search-input" placeholder="Search for a recipe...">
+                <input type="text" id="search-input"
+                    placeholder="Search for a recipe...">
                 <button id="search-button">Search</button>
             </div>
         </section>
@@ -44,6 +57,7 @@
             <h2>Popular Recipes</h2>
             <div id="recipe-list" class="recipe-grid"></div>
         </section>
+
         <section id="recipe-details" class="recipe-details"></section>
 
         <section class="favourites" id="favourites">
@@ -51,24 +65,23 @@
             <div id="favourite-list" class="recipe-grid"></div>
         </section>
 
-<section class="contact-section" id="contact">
-    <h2>Contact Us</h2>
+        <section class="contact-section" id="contact">
+            <h2>Contact Us</h2>
 
-    <form id="contact-form">
-        <input type="text" id="contact-name" placeholder="Your Name" required>
+            <form id="contact-form">
+                <input type="text" id="contact-name"
+                    placeholder="Your Name" required>
 
-        <input type="email" id="contact-email" placeholder="Your Email" required>
+                <input type="email" id="contact-email"
+                    placeholder="Your Email" required>
 
-        <textarea id="contact-message" placeholder="Your Message" required></textarea>
+                <textarea id="contact-message"
+                    placeholder="Your Message" required></textarea>
 
-        <button type="submit" style="display:block; background:red; color:white; padding:15px;">
-    Send Message
-</button>
-    
-        <p id="form-message"></p>
-    </form>
-</section>
-
+                <button type="submit">Send Message</button>
+                <p id="form-message"></p>
+            </form>
+        </section>
     </main>
 
     <footer class="footer">
@@ -78,6 +91,6 @@
     <script src="js/api.js" defer></script>
     <script src="js/storage.js" defer></script>
     <script src="js/app.js" defer></script>
-    
+
 </body>
 </html>

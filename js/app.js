@@ -3,6 +3,7 @@ const recipeList = document.getElementById("recipe-list");
 const searchInput = document.getElementById("search-input");
 const searchButton = document.getElementById("search-button");
 const favouriteList = document.getElementById("favourite-list");
+const detailsContainer = document.getElementById("recipe-details");
 
 async function loadRecipes(searchTerm = "chicken") {
     recipeList.innerHTML = "<p>Loading recipes...</p>";
@@ -41,8 +42,11 @@ async function loadRecipes(searchTerm = "chicken") {
     }
 }
 
+function closeRecipeDetails() {
+    detailsContainer.innerHTML = "";
+}
+
 async function showRecipeDetails(recipeId) {
-    const detailsContainer = document.getElementById("recipe-details");
     detailsContainer.innerHTML = "<p>Loading details...</p>";
 
     try {
@@ -65,6 +69,7 @@ async function showRecipeDetails(recipeId) {
         }
 
         detailsContainer.innerHTML = `
+            <button class="close-details-button">Close Details ✕</button>
             <h2>${recipe.strMeal}</h2>
             <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}" width="250">
             <h3>Ingredients</h3>
@@ -109,12 +114,23 @@ function displayFavourites() {
 }
 
 searchButton.addEventListener("click", () => {
-    loadRecipes(searchInput.value.trim());
+    const searchTerm = searchInput.value.trim();
+    closeRecipeDetails();
+    loadRecipes(searchTerm || "chicken");
 });
 
 searchInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
-        loadRecipes(searchInput.value.trim());
+        const searchTerm = searchInput.value.trim();
+        closeRecipeDetails();
+        loadRecipes(searchTerm || "chicken");
+    }
+});
+
+searchInput.addEventListener("input", () => {
+    if (searchInput.value.trim() === "") {
+        closeRecipeDetails();
+        loadRecipes();
     }
 });
 
@@ -126,9 +142,10 @@ recipeList.addEventListener("click", async (event) => {
     }
 
     if (event.target.classList.contains("favourite-button")) {
-        const recipes = await fetchRecipesById(recipeId);
-        if (recipes) {
-            addFavourite(recipes);
+        const recipe = await fetchRecipesById(recipeId);
+
+        if (recipe) {
+            addFavourite(recipe);
             displayFavourites();
         }
     }
@@ -147,13 +164,19 @@ favouriteList.addEventListener("click", (event) => {
     }
 });
 
-async function fetchRecipesById(id) {
-    const recipe = await fetchRecipeDetails(id);
-    return recipe;
-}
+detailsContainer.addEventListener("click", (event) => {
+    if (event.target.classList.contains("close-details-button")) {
+        closeRecipeDetails();
+    }
+});
 
-displayFavourites();
-loadRecipes();
+document.querySelectorAll(".nav-links a").forEach((link) => {
+    link.addEventListener("click", closeRecipeDetails);
+});
+
+async function fetchRecipesById(id) {
+    return await fetchRecipeDetails(id);
+}
 
 const contactForm = document.getElementById("contact-form");
 const formMessage = document.getElementById("form-message");
@@ -173,3 +196,6 @@ contactForm.addEventListener("submit", (event) => {
     formMessage.textContent = "Thank you! Your message has been submitted.";
     contactForm.reset();
 });
+
+displayFavourites();
+loadRecipes();
