@@ -12,7 +12,7 @@
 
     <header class="header">
         <nav class="navbar">
-            <h1>Recipe Finder</h1>
+            <a href="#home" class="logo">Recipe<span>Finder</span></a>
 
             <input type="checkbox" id="menu-toggle">
 
@@ -34,49 +34,90 @@
 
     <main>
         <section class="hero" id="home">
-            <h2>Discover Delicious Recipes</h2>
-            <p>Find your favourite food and explore something delicious.</p>
+            <div class="hero-content">
+                <p class="hero-label">WELCOME TO RECIPE FINDER</p>
+                <h1>Discover Delicious<br>Recipes Every Day</h1>
+                <p>Explore tasty meals, find new favourites and make every meal special.</p>
+                <a href="#recipes" class="hero-button">Explore Recipes</a>
+            </div>
         </section>
 
         <section class="search-section">
-            <h2>Find Your Recipe</h2>
+            <div class="section-heading">
+                <p class="section-label">FIND YOUR NEXT MEAL</p>
+                <h2>What would you like to cook?</h2>
+            </div>
 
             <div class="search-container">
-                <input type="text" id="search-input"
-                    placeholder="Search for a recipe...">
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search recipes, for example chicken..."
+                >
                 <button id="search-button">Search</button>
             </div>
         </section>
 
         <section class="categories" id="categories">
-            <h2>Explore Categories</h2>
-            <div id="category-list" class="category-list"></div>
+            <div class="section-heading">
+                <p class="section-label">EXPLORE BY TYPE</p>
+                <h2>Popular Categories</h2>
+            </div>
+
+            <div id="category-list" class="category-list">
+                <p>Loading categories...</p>
+            </div>
         </section>
 
         <section class="recipes" id="recipes">
-            <h2>Popular Recipes</h2>
-            <div id="recipe-list" class="recipe-grid"></div>
+            <div class="section-heading">
+                <p class="section-label">FRESH IDEAS FOR YOU</p>
+                <h2 id="recipe-heading">Popular Recipes</h2>
+            </div>
+
+            <div id="recipe-list" class="recipe-grid">
+                <p>Loading recipes...</p>
+            </div>
         </section>
 
         <section id="recipe-details" class="recipe-details"></section>
 
         <section class="favourites" id="favourites">
-            <h2>My Favourites</h2>
+            <div class="section-heading">
+                <p class="section-label">YOUR SAVED MEALS</p>
+                <h2>My Favourites</h2>
+            </div>
+
             <div id="favourite-list" class="recipe-grid"></div>
         </section>
 
         <section class="contact-section" id="contact">
-            <h2>Contact Us</h2>
+            <div class="section-heading">
+                <p class="section-label">GET IN TOUCH</p>
+                <h2>Contact Us</h2>
+                <p>Have a question or suggestion? Send us a message.</p>
+            </div>
 
             <form id="contact-form">
-                <input type="text" id="contact-name"
-                    placeholder="Your Name" required>
+                <input
+                    type="text"
+                    id="contact-name"
+                    placeholder="Your Name"
+                    required
+                >
 
-                <input type="email" id="contact-email"
-                    placeholder="Your Email" required>
+                <input
+                    type="email"
+                    id="contact-email"
+                    placeholder="Your Email"
+                    required
+                >
 
-                <textarea id="contact-message"
-                    placeholder="Your Message" required></textarea>
+                <textarea
+                    id="contact-message"
+                    placeholder="Your Message"
+                    required
+                ></textarea>
 
                 <button type="submit">Send Message</button>
                 <p id="form-message"></p>

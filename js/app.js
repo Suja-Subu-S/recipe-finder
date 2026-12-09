@@ -4,40 +4,126 @@ const searchInput = document.getElementById("search-input");
 const searchButton = document.getElementById("search-button");
 const favouriteList = document.getElementById("favourite-list");
 const detailsContainer = document.getElementById("recipe-details");
+const categoryList = document.getElementById("category-list");
+const recipeHeading = document.getElementById("recipe-heading");
+
+let activeCategory = "All";
 
 async function loadRecipes(searchTerm = "chicken") {
-    recipeList.innerHTML = "<p>Loading recipes...</p>";
+    activeCategory = "All";
+    updateActiveCategory();
+
+    recipeHeading.textContent = "Search Results";
+    recipeList.innerHTML = '<p class="status-message">Loading recipes...</p>';
 
     try {
         const recipes = await fetchRecipes(searchTerm);
 
-        if (recipes.length === 0) {
-            recipeList.innerHTML = "<p>No recipes found.</p>";
-            return;
-        }
+        displayRecipes(recipes);
+    } catch (error) {
+        recipeList.innerHTML =
+            '<p class="error-message">Unable to load recipes. Please try again.</p>';
+        console.error(error);
+    }
+}
 
-        recipeList.innerHTML = "";
+function displayRecipes(recipes) {
+    recipeList.innerHTML = "";
 
-        recipes.forEach((recipe) => {
-            const card = document.createElement("div");
-            card.className = "recipe-card";
+    if (!recipes || recipes.length === 0) {
+        recipeList.innerHTML =
+            '<p class="status-message">No recipes found. Try another search.</p>';
+        return;
+    }
 
-            card.innerHTML = `
-                <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}">
+    recipes.forEach((recipe) => {
+        const card = document.createElement("div");
+        card.className = "recipe-card";
+
+        card.innerHTML = `
+            <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}">
+            <div class="recipe-card-content">
                 <h3>${recipe.strMeal}</h3>
-                <p>${recipe.strCategory || "Recipe"}</p>
-                <button class="details-button" data-id="${recipe.idMeal}">
-                    View Details
-                </button>
-                <button class="favourite-button" data-id="${recipe.idMeal}">
-                    Add to Favourites
-                </button>
-            `;
+                <p>${recipe.strCategory || activeCategory || "Recipe"}</p>
+                <div class="recipe-card-actions">
+                    <button class="details-button" data-id="${recipe.idMeal}">
+                        View Details
+                    </button>
+                    <button class="favourite-button secondary-button" data-id="${recipe.idMeal}">
+                        Add to Favourites
+                    </button>
+                </div>
+            </div>
+        `;
 
-            recipeList.appendChild(card);
+        recipeList.appendChild(card);
+    });
+}
+
+async function loadCategories() {
+    categoryList.innerHTML =
+        '<p class="status-message">Loading categories...</p>';
+
+    try {
+        const categories = await fetchCategories();
+
+        categoryList.innerHTML = "";
+
+        const allButton = document.createElement("button");
+        allButton.className = "category-button active";
+        allButton.textContent = "All";
+        allButton.dataset.category = "All";
+        categoryList.appendChild(allButton);
+
+        categories.forEach((category) => {
+            const button = document.createElement("button");
+            button.className = "category-button";
+            button.textContent = category.strCategory;
+            button.dataset.category = category.strCategory;
+
+            categoryList.appendChild(button);
         });
     } catch (error) {
-        recipeList.innerHTML = "<p>Unable to load recipes. Please try again.</p>";
+        categoryList.innerHTML =
+            '<p class="error-message">Unable to load categories.</p>';
+        console.error(error);
+    }
+}
+
+function updateActiveCategory() {
+    const buttons = categoryList.querySelectorAll(".category-button");
+
+    buttons.forEach((button) => {
+        button.classList.toggle(
+            "active",
+            button.dataset.category === activeCategory
+        );
+    });
+}
+
+async function loadCategoryRecipes(category) {
+    activeCategory = category;
+    updateActiveCategory();
+
+    searchInput.value = "";
+    closeRecipeDetails();
+
+    recipeHeading.textContent =
+        category === "All" ? "Popular Recipes" : `${category} Recipes`;
+
+    recipeList.innerHTML =
+        '<p class="status-message">Loading recipes...</p>';
+
+    try {
+        const recipes =
+            category === "All"
+                ? await fetchRecipes("chicken")
+                : await fetchRecipesByCategory(category);
+
+        displayRecipes(recipes);
+    } catch (error) {
+        recipeList.innerHTML =
+            '<p class="error-message">Unable to load recipes. Please try again.</p>';
         console.error(error);
     }
 }
@@ -47,13 +133,15 @@ function closeRecipeDetails() {
 }
 
 async function showRecipeDetails(recipeId) {
-    detailsContainer.innerHTML = "<p>Loading details...</p>";
+    detailsContainer.innerHTML =
+        '<p class="status-message">Loading recipe details...</p>';
 
     try {
         const recipe = await fetchRecipeDetails(recipeId);
 
         if (!recipe) {
-            detailsContainer.innerHTML = "<p>Recipe details not found.</p>";
+            detailsContainer.innerHTML =
+                '<p class="status-message">Recipe details not found.</p>';
             return;
         }
 
@@ -64,14 +152,14 @@ async function showRecipeDetails(recipeId) {
             const measure = recipe[`strMeasure${i}`];
 
             if (ingredient && ingredient.trim()) {
-                ingredients += `<li>${measure} ${ingredient}</li>`;
+                ingredients += `<li>${measure || ""} ${ingredient}</li>`;
             }
         }
 
         detailsContainer.innerHTML = `
             <button class="close-details-button">Close Details ✕</button>
             <h2>${recipe.strMeal}</h2>
-            <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}" width="250">
+            <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}">
             <h3>Ingredients</h3>
             <ul>${ingredients}</ul>
             <h3>Instructions</h3>
@@ -80,17 +168,20 @@ async function showRecipeDetails(recipeId) {
 
         detailsContainer.scrollIntoView({ behavior: "smooth" });
     } catch (error) {
-        detailsContainer.innerHTML = "<p>Unable to load recipe details.</p>";
+        detailsContainer.innerHTML =
+            '<p class="error-message">Unable to load recipe details.</p>';
         console.error(error);
     }
 }
 
 function displayFavourites() {
     const favourites = getFavourites();
+
     favouriteList.innerHTML = "";
 
     if (favourites.length === 0) {
-        favouriteList.innerHTML = "<p>No favourite recipes saved yet.</p>";
+        favouriteList.innerHTML =
+            '<p class="status-message">No favourite recipes saved yet.</p>';
         return;
     }
 
@@ -100,13 +191,17 @@ function displayFavourites() {
 
         card.innerHTML = `
             <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}">
-            <h3>${recipe.strMeal}</h3>
-            <button class="details-button" data-id="${recipe.idMeal}">
-                View Details
-            </button>
-            <button class="remove-favourite-button" data-id="${recipe.idMeal}">
-                Remove
-            </button>
+            <div class="recipe-card-content">
+                <h3>${recipe.strMeal}</h3>
+                <div class="recipe-card-actions">
+                    <button class="details-button" data-id="${recipe.idMeal}">
+                        View Details
+                    </button>
+                    <button class="remove-favourite-button secondary-button" data-id="${recipe.idMeal}">
+                        Remove
+                    </button>
+                </div>
+            </div>
         `;
 
         favouriteList.appendChild(card);
@@ -115,6 +210,7 @@ function displayFavourites() {
 
 searchButton.addEventListener("click", () => {
     const searchTerm = searchInput.value.trim();
+
     closeRecipeDetails();
     loadRecipes(searchTerm || "chicken");
 });
@@ -122,15 +218,16 @@ searchButton.addEventListener("click", () => {
 searchInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         const searchTerm = searchInput.value.trim();
+
         closeRecipeDetails();
         loadRecipes(searchTerm || "chicken");
     }
 });
 
-searchInput.addEventListener("input", () => {
-    if (searchInput.value.trim() === "") {
-        closeRecipeDetails();
-        loadRecipes();
+categoryList.addEventListener("click", (event) => {
+    if (event.target.classList.contains("category-button")) {
+        const category = event.target.dataset.category;
+        loadCategoryRecipes(category);
     }
 });
 
@@ -142,11 +239,12 @@ recipeList.addEventListener("click", async (event) => {
     }
 
     if (event.target.classList.contains("favourite-button")) {
-        const recipe = await fetchRecipesById(recipeId);
+        const recipe = await fetchRecipeDetails(recipeId);
 
         if (recipe) {
             addFavourite(recipe);
             displayFavourites();
+            event.target.textContent = "Added to Favourites";
         }
     }
 });
@@ -171,12 +269,11 @@ detailsContainer.addEventListener("click", (event) => {
 });
 
 document.querySelectorAll(".nav-links a").forEach((link) => {
-    link.addEventListener("click", closeRecipeDetails);
+    link.addEventListener("click", () => {
+        closeRecipeDetails();
+        document.getElementById("menu-toggle").checked = false;
+    });
 });
-
-async function fetchRecipesById(id) {
-    return await fetchRecipeDetails(id);
-}
 
 const contactForm = document.getElementById("contact-form");
 const formMessage = document.getElementById("form-message");
@@ -193,9 +290,12 @@ contactForm.addEventListener("submit", (event) => {
         return;
     }
 
-    formMessage.textContent = "Thank you! Your message has been submitted.";
+    formMessage.textContent =
+        "Thank you! Your message has been submitted.";
+
     contactForm.reset();
 });
 
 displayFavourites();
-loadRecipes();
+loadCategories();
+loadCategoryRecipes("All");
