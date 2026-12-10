@@ -1,4 +1,4 @@
- Recipe Finder
+Recipe Finder
 
 A responsive Recipe Finder website that helps users discover recipes, view ingredients and cooking instructions, and save their favourite recipes.
 
@@ -10,7 +10,9 @@ Features
 - Add recipes to favourites
 - Remove recipes from favourites
 - Save favourites using localStorage
-- Contact form with validation
+- Handle invalid favourites data safely
+- Contact form with individual field validation
+- Display clear validation and success messages
 - Loading and error messages
 - Responsive design for mobile, tablet and desktop
 
@@ -28,7 +30,7 @@ API
 
 This project uses [TheMealDB API](https://www.themealdb.com/api.php) to fetch recipe information.
 
-## Project Structure
+Project Structure
 
 - `index.html` – Main webpage
 - `css/` – Stylesheets
