@@ -222,6 +222,14 @@ searchInput.addEventListener("keydown", (event) => {
     }
 });
 
+// Reset recipes automatically when the search box is cleared
+searchInput.addEventListener("input", () => {
+    if (searchInput.value.trim() === "") {
+        closeRecipeDetails();
+        loadCategoryRecipes("All");
+    }
+});
+
 categoryList.addEventListener("click", (event) => {
     if (event.target.classList.contains("category-button")) {
         const category = event.target.dataset.category;

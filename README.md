@@ -125,3 +125,9 @@ Suja
 GitHub: [Suja-Subu-S](https://github.com/Suja-Subu-S)
 
 Repository: [Recipe Finder](https://github.com/Suja-Subu-S/recipe-finder)
+
+Project Demo Video
+
+Watch the Recipe Finder project demonstration:
+
+[Watch Demo Video](https://drive.google.com/file/d/1P8i3JsqqQiyhxQH5nUydhYo-LYOHAI9w/view?usp=sharing)
