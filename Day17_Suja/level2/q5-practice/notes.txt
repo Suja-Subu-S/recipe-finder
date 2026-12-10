@@ -1,0 +1,12 @@
+Git Feature Branch Practice
+
+Goal
+Practice Git Feature Branch Workflow.
+
+Steps
+1. Create a feature branch.
+2. Make three small commits.
+3. Push the feature branch to GitHub.
+4. Create a Pull Request.
+5. Merge the Pull Request.
+6. Update the local main branch.
