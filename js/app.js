@@ -26,6 +26,29 @@ async function loadRecipes(searchTerm = "chicken") {
     }
 }
 
+function createRecipeCard(recipe, buttonClass, buttonText, showCategory = false) {
+    const card = document.createElement("div");
+    card.className = "recipe-card";
+
+    card.innerHTML = `
+        <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}">
+        <div class="recipe-card-content">
+            <h3>${recipe.strMeal}</h3>
+            ${showCategory ? `<p>${recipe.strCategory || activeCategory || "Recipe"}</p>` : ""}
+            <div class="recipe-card-actions">
+                <button class="details-button" data-id="${recipe.idMeal}">
+                    View Details
+                </button>
+                <button class="${buttonClass} secondary-button" data-id="${recipe.idMeal}">
+                    ${buttonText}
+                </button>
+            </div>
+        </div>
+    `;
+
+    return card;
+}
+
 function displayRecipes(recipes) {
     recipeList.innerHTML = "";
 
@@ -36,24 +59,12 @@ function displayRecipes(recipes) {
     }
 
     recipes.forEach((recipe) => {
-        const card = document.createElement("div");
-        card.className = "recipe-card";
-
-        card.innerHTML = `
-            <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}">
-            <div class="recipe-card-content">
-                <h3>${recipe.strMeal}</h3>
-                <p>${recipe.strCategory || activeCategory || "Recipe"}</p>
-                <div class="recipe-card-actions">
-                    <button class="details-button" data-id="${recipe.idMeal}">
-                        View Details
-                    </button>
-                    <button class="favourite-button secondary-button" data-id="${recipe.idMeal}">
-                        Add to Favourites
-                    </button>
-                </div>
-            </div>
-        `;
+        const card = createRecipeCard(
+            recipe,
+            "favourite-button",
+            "Add to Favourites",
+            true
+        );
 
         recipeList.appendChild(card);
     });
@@ -185,23 +196,11 @@ function displayFavourites() {
     }
 
     favourites.forEach((recipe) => {
-        const card = document.createElement("div");
-        card.className = "recipe-card";
-
-        card.innerHTML = `
-            <img src="${recipe.strMealThumb}" alt="${recipe.strMeal}">
-            <div class="recipe-card-content">
-                <h3>${recipe.strMeal}</h3>
-                <div class="recipe-card-actions">
-                    <button class="details-button" data-id="${recipe.idMeal}">
-                        View Details
-                    </button>
-                    <button class="remove-favourite-button secondary-button" data-id="${recipe.idMeal}">
-                        Remove
-                    </button>
-                </div>
-            </div>
-        `;
+        const card = createRecipeCard(
+            recipe,
+            "remove-favourite-button",
+            "Remove"
+        );
 
         favouriteList.appendChild(card);
     });
