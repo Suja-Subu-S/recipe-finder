@@ -1,0 +1,84 @@
+Level 4 – Corporate Scenarios
+
+Q1. Code Review
+
+1. Use a meaningful commit message instead of "final".
+2. Split the large commit into smaller commits.
+3. Separate HTML, CSS and JavaScript changes.
+4. Break long functions into smaller reusable functions.
+5. Add comments where the logic is difficult to understand.
+
+I would politely ask my teammate to split the work into smaller commits so the code is easier to review, test and maintain.
+
+Q2. Priority
+
+I will build:
+- Essential login functionality.
+- Main application functionality.
+- Core search functionality.
+- Basic responsive design.
+
+I will postpone:
+- Advanced animations.
+- Extra themes.
+- Non-essential notifications.
+- Advanced filtering.
+
+Client explanation:
+
+"We have eight unfinished features and only two days remaining. I will prioritize essential features first. Non-essential features will be postponed. I will test the completed features to ensure stability. We can plan the remaining features for the next release."
+
+Q3. Push Rejected
+
+Commands:
+
+```bash
+git status
+git branch
+git pull --rebase origin main
+```
+
+If conflicts occur:
+1. Open the conflicted files.
+2. Check both versions.
+3. Resolve conflicts carefully.
+4. Save the files.
+
+Then run:
+
+```bash
+git add .
+git rebase --continue
+git status
+git log --oneline
+git push origin main
+```
+
+Before pushing, check the branch, teammate's changes, conflicts and application functionality.
+
+Q4. Cart Total Shows NaN
+
+Steps:
+1. Reproduce the issue on a mobile browser.
+2. Check browser console errors.
+3. Inspect product prices and quantities.
+4. Check the cart calculation function.
+5. Validate values before calculating.
+
+Example fix:
+
+```javascript
+const price = Number(item.price) || 0;
+const quantity = Number(item.quantity) || 0;
+const total = price * quantity;
+```
+
+Test on desktop and mobile with valid and invalid values.
+
+Commit commands:
+
+```bash
+git add .
+git commit -m "Fix cart total calculation on mobile"
+git push origin main
+```
