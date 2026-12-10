@@ -442,3 +442,16 @@ button:hover {
     color: #B42318;
     padding: 15px 0;
 }
+
+.field-error {
+    display: block;
+    color: red;
+    font-size: 13px;
+    margin: -10px 0 12px;
+    text-align: left;
+}
+
+#form-message {
+    color: green;
+    margin-top: 10px;
+}
