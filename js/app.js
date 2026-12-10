@@ -18,7 +18,6 @@ async function loadRecipes(searchTerm = "chicken") {
 
     try {
         const recipes = await fetchRecipes(searchTerm);
-
         displayRecipes(recipes);
     } catch (error) {
         recipeList.innerHTML =
@@ -275,18 +274,70 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
     });
 });
 
+// Contact Form Validation
+
 const contactForm = document.getElementById("contact-form");
 const formMessage = document.getElementById("form-message");
+
+const nameInput = document.getElementById("contact-name");
+const emailInput = document.getElementById("contact-email");
+const messageInput = document.getElementById("contact-message");
+
+const nameError = document.getElementById("name-error");
+const emailError = document.getElementById("email-error");
+const messageError = document.getElementById("message-error");
+
+function validateName() {
+    if (nameInput.value.trim() === "") {
+        nameError.textContent = "Please enter your name.";
+        return false;
+    }
+
+    nameError.textContent = "";
+    return true;
+}
+
+function validateEmail() {
+    const email = emailInput.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+        emailError.textContent = "Please enter your email.";
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        emailError.textContent = "Please enter a valid email address.";
+        return false;
+    }
+
+    emailError.textContent = "";
+    return true;
+}
+
+function validateMessage() {
+    if (messageInput.value.trim() === "") {
+        messageError.textContent = "Please enter your message.";
+        return false;
+    }
+
+    messageError.textContent = "";
+    return true;
+}
+
+nameInput.addEventListener("input", validateName);
+emailInput.addEventListener("input", validateEmail);
+messageInput.addEventListener("input", validateMessage);
 
 contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const name = document.getElementById("contact-name").value.trim();
-    const email = document.getElementById("contact-email").value.trim();
-    const message = document.getElementById("contact-message").value.trim();
+    const isNameValid = validateName();
+    const isEmailValid = validateEmail();
+    const isMessageValid = validateMessage();
 
-    if (!name || !email || !message) {
-        formMessage.textContent = "Please fill in all fields.";
+    if (!isNameValid || !isEmailValid || !isMessageValid) {
+        formMessage.textContent = "";
         return;
     }
 
@@ -294,6 +345,10 @@ contactForm.addEventListener("submit", (event) => {
         "Thank you! Your message has been submitted.";
 
     contactForm.reset();
+
+    nameError.textContent = "";
+    emailError.textContent = "";
+    messageError.textContent = "";
 });
 
 displayFavourites();

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -98,26 +97,26 @@
                 <p>Have a question or suggestion? Send us a message.</p>
             </div>
 
-            <form id="contact-form">
+            <form id="contact-form" novalidate>
                 <input
                     type="text"
                     id="contact-name"
                     placeholder="Your Name"
-                    required
                 >
+                <small class="field-error" id="name-error"></small>
 
                 <input
                     type="email"
                     id="contact-email"
                     placeholder="Your Email"
-                    required
                 >
+                <small class="field-error" id="email-error"></small>
 
                 <textarea
                     id="contact-message"
                     placeholder="Your Message"
-                    required
                 ></textarea>
+                <small class="field-error" id="message-error"></small>
 
                 <button type="submit">Send Message</button>
                 <p id="form-message"></p>
