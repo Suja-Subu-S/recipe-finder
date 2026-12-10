@@ -9,7 +9,17 @@ function getFavourites() {
 
         const parsedFavourites = JSON.parse(favourites);
 
-        return Array.isArray(parsedFavourites) ? parsedFavourites : [];
+        if (!Array.isArray(parsedFavourites)) {
+            return [];
+        }
+
+        return parsedFavourites.filter(
+            (recipe) =>
+                recipe &&
+                typeof recipe === "object" &&
+                recipe.idMeal &&
+                recipe.strMeal
+        );
     } catch (error) {
         console.error("Invalid favourites data:", error);
         localStorage.removeItem("favourites");
