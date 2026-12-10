@@ -1,6 +1,20 @@
 
 function getFavourites() {
-    return JSON.parse(localStorage.getItem("favourites")) || [];
+    try {
+        const favourites = localStorage.getItem("favourites");
+
+        if (!favourites) {
+            return [];
+        }
+
+        const parsedFavourites = JSON.parse(favourites);
+
+        return Array.isArray(parsedFavourites) ? parsedFavourites : [];
+    } catch (error) {
+        console.error("Invalid favourites data:", error);
+        localStorage.removeItem("favourites");
+        return [];
+    }
 }
 
 function saveFavourites(favourites) {
@@ -21,9 +35,11 @@ function addFavourite(recipe) {
 }
 
 function removeFavourite(recipeId) {
-    const favourites = getFavourites().filter(
+    const favourites = getFavourites();
+
+    const updatedFavourites = favourites.filter(
         (recipe) => recipe.idMeal !== recipeId
     );
 
-    saveFavourites(favourites);
+    saveFavourites(updatedFavourites);
 }
