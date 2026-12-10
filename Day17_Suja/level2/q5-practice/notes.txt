@@ -12,3 +12,6 @@ Steps
 6. Update the local main branch.
 
 Branch name: feature/q5-practice
+
+Pull Request: Create a PR from feature/q5-practice to main.
+Merge: Merge the PR after reviewing the changes.
